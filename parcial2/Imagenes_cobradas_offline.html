@@ -451,7 +451,7 @@ const GRUPOS=Object.assign({"rs-traquea-capas":["Tráquea",["rs-traquea-capas","
 const JUNTOS=GRUPOS;const JUNTO_DE=new Set(Object.values(GRUPOS).flatMap(v=>v[1].slice(1)));
 const grpDe=id=>{for(const[d,v]of Object.entries(GRUPOS)){const k=v[1].indexOf(id);if(k>=0)return{d,v,k}}return null};
 /* 28/11, pedido: «tira esses»: fuera del menú, de Siguiente y del Mezclar (siguen en LISTA para no correr los índices guardados) */
-const OCULTO=new Set(["t17-p51","t17-p52","h15-p38","h16-p42","higado","macro","telon-traquea"]);  /* 29/11, pedido: «pode tirar o primeiro» (Macro de la galería) */
+const OCULTO=new Set(["t17-p51","t17-p52","h15-p38","h16-p42","higado","macro","telon-traquea","18-cloaca-dividida"]);  /* 29/11, pedido: «tira esse» (cloaca dividida, Histoconrodri) */  /* 29/11, pedido: «pode tirar o primeiro» (Macro de la galería) */
 /* 29/11, pedido: «dividir em 3 projetos»: una página por proyecto, con el mismo molde.
    PAG = "practica" (imágenes por TP + Mezclar) · "organo" (¿qué órgano es?: Macro + PDF) · "compilado" (pruebas del telón + testimonios) · "todas" */
 const PAG=/*PAG*/"todas";

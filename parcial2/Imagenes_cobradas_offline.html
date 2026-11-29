@@ -456,6 +456,10 @@ const OCULTO=new Set(["t17-p51","t17-p52","h15-p38","h16-p42","higado","macro"])
 const PAG=/*PAG*/"todas";
 const ES_ORG=f=>f.id==="macro"||f.id==="macropdf";
 LISTA.forEach(f=>{if((PAG==="practica"&&ES_ORG(f))||(PAG==="organo"&&!ES_ORG(f))||PAG==="compilado")OCULTO.add(f.id)});
+/* 29/11, el alumno: «tira aparato digestivo I, não vai ter telão dele; tira mucosa olfatoria; tira endocrino + aparato genital tudo»:
+   fuera del menú, de Siguiente y del Mezclar los TP 14, 17, 18 y 19 y la mucosa olfatoria (siguen en LISTA: no corre índices) */
+const TP_FUERA=new Set([14,17,18,19]);OCULTO.add("r20-olfatoria");
+LISTA.forEach(f=>{if(TP_FUERA.has(f.tp))OCULTO.add(f.id)});
 const SALTA=id=>JUNTO_DE.has(id)||OCULTO.has(id);
 function chips(){const card=(f,i)=>{const j=JUNTOS[f.id];
  const im=(f.id==="higado"||f.campos)?CAMP(f)[0].img:f.id==="macro"?D.macro[0].img:f.id==="macropdf"?D.macropdf[0].img:f.img;

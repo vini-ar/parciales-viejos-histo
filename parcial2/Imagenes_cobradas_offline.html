@@ -563,9 +563,9 @@ function total1(){return st.length-S1.filter(Boolean).length}
 /* 01/12: rótulos suspendidos (modo 1): no se preguntan, no cuentan en la nota y la caja queda apagada */
 function suspCaja(k){const b=B1[k];if(!b)return;b.classList.remove("sel","open","done");b.classList.add("susp");b.innerHTML="";b.textContent="Suspendida";b.title="Suspendida: no se pregunta";b.onclick=()=>suspMostra(k)}
 function reactCaja(k){const b=B1[k];if(!b)return;b.classList.remove("susp","sel","open","done");b.textContent="";b.removeAttribute("title");b.onclick=()=>escolher(k)}
-function suspBtn(k,txt){const b=document.createElement("button");b.type="button";b.className="susp-b";b.textContent=txt;b.onclick=ev=>{ev.stopPropagation();b.blur();suspAlterna(k)};return b}
-function suspAlterna(k){const f=fig(),r=alvos(f)[k];if(!r)return;const v=!SUSP.tem(f,r.t);SUSP.pon(f,r.t,v);
- alvos(f).forEach((q,j)=>{if(q.t!==r.t)return;S1[j]=v;if(v){st[j]=2;suspCaja(j)}else{st[j]=0;reactCaja(j)}});if(v)hist=hist.filter(h=>!S1[h.i]);
+function suspBtn(k,txt){const b=document.createElement("button");b.type="button";b.className="susp-b";b.textContent=txt;if(txt==="Suspender este rótulo")b.insertAdjacentHTML("beforeend"," <kbd>⇧2</kbd>");b.onclick=ev=>{ev.stopPropagation();b.blur();suspAlterna(k)};return b}
+function suspAlterna(k){const f=fig(),r=alvos(f)[k];if(!r)return;const v=!SUSP.tem(f,r.t),prev=st.slice(),antes=hist.slice();SUSP.pon(f,r.t,v);
+ alvos(f).forEach((q,j)=>{if(q.t!==r.t)return;S1[j]=v;if(v){st[j]=2;suspCaja(j)}else{st[j]=0;reactCaja(j)}});if(v){hist=hist.filter(h=>!S1[h.i]);hist.push({i:k,v:prev[k],susp:{fid:f.id,t:r.t,prev,antes}})}else hist=hist.filter(h=>!(h.susp&&h.susp.t===r.t));
  sel=-1;aberto=false;B1.forEach((b,j)=>{if(!S1[j])b.classList.remove("sel","open")});proximo()}
 function suspMostra(k){const r=alvos(fig())[k];if(!r)return;sel=-1;aberto=false;B1.forEach((b,j)=>{if(!S1[j]){b.classList.remove("sel","open");if(!b.classList.contains("done"))b.textContent=""}});
  const a=$("a1");a.className="ans";a.textContent=r.t+" · suspendida (no se pregunta)";kH($("k1"),r.k,r.t);a.appendChild(suspBtn(k,"Reactivar"));
@@ -4508,6 +4508,16 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
 #mxSusp li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:.45em 0;border-top:1px solid rgba(138,147,166,.35)}
 #mxSusp li span{min-width:0;overflow-wrap:anywhere}
 #mxSusp li button,#mxSusp .todo{flex:none;padding:.4em .8em;min-height:36px;border:1px solid #8a93a6;border-radius:8px;background:transparent;color:inherit;font:600 .85em system-ui;cursor:pointer}
+#mxSusp .ss-tp{display:flex;justify-content:space-between;align-items:center;margin:1em 0 .4em;padding-top:.6em;border-top:1px solid rgba(138,147,166,.35);font:700 1em system-ui}
+#mxSusp .ss-tp span{font-size:.8em;padding:.1em .6em;border-radius:99px;background:rgba(138,147,166,.25)}
+#mxSusp .ss-img{display:flex;gap:12px;align-items:flex-start;padding:.5em 0}
+#mxSusp .ss-th{flex:none;width:84px;height:64px;padding:0;border:1px solid #8a93a6;border-radius:8px;overflow:hidden;background:#000;cursor:pointer}
+#mxSusp .ss-th img{width:100%;height:100%;object-fit:cover;display:block}
+#mxSusp .ss-tx{flex:1;min-width:0}
+#mxSusp .ss-nm{font-size:.9em;opacity:.85;margin-bottom:.2em}
+#mxSusp .ss-nm em{font-style:normal;font-size:.8em;padding:.05em .5em;border-radius:99px;background:rgba(138,147,166,.25);margin-left:.3em}
+#mxSusp .ss-tx li{padding:.3em 0;border-top:none}
+#mxSusp .ss-tx li b{font-size:1.05em}
 </style>
 <script>
 /* 01/12, Vini: lista «Suspendidas» en Mezclar (reactivar uno o todos); el modo 1 y la rodada leen SUSP */
@@ -4518,8 +4528,20 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
  window.mxSuspPinta=function(){const e=caja();if(!e)return;const it=SUSP.lista();
   if(!it.length){e.hidden=true;e.innerHTML="";return}
   const abierto=e.hasAttribute("open");
-  e.hidden=false;e.innerHTML=`<summary>Suspendidas · ${it.length}</summary><button type="button" class="todo" onclick="mxReactivarTodo()">Reactivar todo</button><ul>`+
-   it.map((x,i)=>`<li><span>${x.f.tp?"TP "+x.f.tp+" · ":""}<b>${E(x.f.nome.replace(" (guía)",""))}</b> · ${E(x.t)}</span><button type="button" onclick="mxReactivar(${x.li},${i})" aria-label="Reactivar ${E(x.t)}">Reactivar</button></li>`).join("")+`</ul>`;
+  e.hidden=false;
+  /* 02/12, Vini: «separe por TP e faca algo mais facil de identificar» — TP, imagen (miniatura + nombre corto) y rótulos */
+  const corto=f=>(typeof NOME_GALERIA==="object"&&NOME_GALERIA&&NOME_GALERIA[f.id])||String(f.nome||"").replace(/\s*\((?:Langman|guía)[^)]*\)\s*/g," ").trim();
+  const mini=f=>(typeof PANO_GALERIA==="object"&&PANO_GALERIA&&PANO_GALERIA[f.id])||f.img;
+  const porTp=new Map();it.forEach((x,i)=>{const tp=x.f.tp||0;if(!porTp.has(tp))porTp.set(tp,new Map());const m=porTp.get(tp);if(!m.has(x.li))m.set(x.li,{f:x.f,r:[]});m.get(x.li).r.push({t:x.t,i})});
+  let h=`<summary>Suspendidas · ${it.length}</summary><button type="button" class="todo" onclick="mxReactivarTodo()">Reactivar todo</button>`;
+  [...porTp.entries()].sort((a,b)=>(a[0]||99)-(b[0]||99)).forEach(([tp,m])=>{
+   const n=[...m.values()].reduce((s,g)=>s+g.r.length,0);
+   h+=`<h3 class="ss-tp">${tp?"TP "+tp+(typeof D!=="undefined"&&D.tpn&&D.tpn[tp]?" · "+E(D.tpn[tp]):""):"Otras"}<span>${n}</span></h3>`;
+   m.forEach((g,li)=>{
+    h+=`<div class="ss-img"><button type="button" class="ss-th" onclick="ir(${li})" title="Abrir la imagen"><img src="${E(mini(g.f))}" alt="" loading="lazy"></button><div class="ss-tx"><div class="ss-nm">${E(corto(g.f))} <em>${g.f.eixo==="H"?"Histo":"Embrio"}</em></div><ul>`+
+     g.r.map(r=>`<li><b>${E(r.t)}</b><button type="button" onclick="mxReactivar(${li},${r.i})" aria-label="Reactivar ${E(r.t)}">Reactivar</button></li>`).join("")+`</ul></div></div>`});
+  });
+  e.innerHTML=h;
   if(abierto)e.setAttribute("open","")};
  function refrescar(){const l=window.mxLista;if(typeof l==="function"&&document.body.classList.contains("verMx"))l();else window.mxSuspPinta()}
  window.mxReactivar=function(li,i){const x=SUSP.lista()[i];if(!x||x.li!==li)return;SUSP.pon(x.f,x.t,false);refrescar()};
@@ -4539,8 +4561,10 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
   if(!MX||MX.cur<0||!Array.isArray(MX.c))return;
   const c=MX.c[MX.cur];if(!c||c.k!=="fig"||!MX.ab||MX.fim)return;
   const f=LISTA[c.li],a=document.getElementById("mxa");if(!f||!a||a.querySelector(".susp-b"))return;
-  const b=document.createElement("button");b.type="button";b.className="susp-b";b.textContent="Suspender este rótulo";
+  const b=document.createElement("button");b.type="button";b.className="susp-b";b.textContent="Suspender este rótulo";b.insertAdjacentHTML("beforeend"," <kbd>⇧2</kbd>");
   b.onclick=ev=>{ev.stopPropagation();b.blur();
+   const prev={};MX.c.forEach((x,j)=>{if(x&&x.k==="fig"&&x.li===c.li&&x.t===c.t)prev[j]=MX.st[j]});
+   MX.hist.push({i:MX.cur,v:MX.st[MX.cur],p2err:MX.err?(MX.err[MX.cur]||0):0,p2k:MX.z?MX.z.k:undefined,susp:{li:c.li,t:c.t,prev}});
    SUSP.pon(f,c.t,true);
    MX.c.forEach((x,j)=>{if(x&&x.k==="fig"&&x.li===c.li&&x.t===c.t)MX.st[j]=Math.max(MX.st[j]||0,MX.need||1)});
    MX.ab=false;
@@ -4550,6 +4574,37 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
   a.appendChild(b);
  }
  mxMostrar=function(){const r=base.apply(this,arguments);try{botao()}catch(e){}return r};
+})();
+</script>
+
+<script>
+/* 02/12/2026, Vini: «usa shift 2 como shortcut» — Shift+2 (tecla física 2) toca «Suspender este rótulo» quando ele está na tela. */
+window.addEventListener("keydown",e=>{
+ if(!e.shiftKey||e.code!=="Digit2"||e.ctrlKey||e.metaKey||e.altKey)return;
+ const t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;
+ if(typeof Z!=="undefined"&&Z&&Z.on)return;
+ const b=[...document.querySelectorAll("#a1 .susp-b, #mxa .susp-b")].find(x=>x.offsetParent&&x.textContent.startsWith("Suspender este"));
+ if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();b.click();
+},true);
+</script>
+
+<script>
+/* 02/12/2026, Vini: «quando aperta z para voltar vc desfaz a suspensao tbm arruma isso» — Z também desfaz a suspensão. */
+(function(){
+ if(typeof desfazer==="function"){const d1=desfazer;
+  desfazer=function(){const h=hist[hist.length-1];
+   if(h&&h.susp){const f=fig();if(f&&f.id===h.susp.fid){hist=h.susp.antes;SUSP.pon(f,h.susp.t,false);
+     alvos(f).forEach((q,j)=>{if(q.t!==h.susp.t)return;S1[j]=false;reactCaja(j);st[j]=h.susp.prev[j]||0});
+     atualiza1();escolher(h.i);if(window.mxSuspPinta)mxSuspPinta();return}
+    hist.pop();return}
+   return d1.apply(this,arguments)}}
+ if(typeof mxDesfazer==="function"){const d2=mxDesfazer;
+  mxDesfazer=function(){const h=MX.hist&&MX.hist[MX.hist.length-1];const r=d2.apply(this,arguments);
+   if(h&&h.susp&&MX.hist[MX.hist.length-1]!==h){SUSP.pon(LISTA[h.susp.li],h.susp.t,false);
+    for(const j in h.susp.prev)if(+j!==h.i)MX.st[j]=h.susp.prev[j];
+    if(typeof mxProg==="function")mxProg();if(window.mxSuspPinta)mxSuspPinta()}
+   return r}}
 })();
 </script>
 <style>

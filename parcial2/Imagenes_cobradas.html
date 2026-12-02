@@ -327,7 +327,7 @@ body:not(.enMenu):not(.enProva):not(.enMx):has(#m1:not(.hide)) main,body.enMx ma
 if(!("serviceWorker" in navigator)){b.disabled=true;m.textContent="Este navegador no permite guardar; usá «Descargar archivo».";return;}
 navigator.serviceWorker.register("sw_imagenes_cobradas.js").catch(()=>{});
 const L=["Imagenes_cobradas.html", "../telao_campos/08_00.jpg", "../telao_campos/08_01.jpg", "../telao_campos/08_02.jpg", "../telao_campos/08_04.jpg", "../telao_campos/08_05.jpg", "../telao_campos/09_00.jpg", "../telao_campos/09_03.jpg", "../telao_campos/09_m0.jpg", "../telao_campos/09_m1.jpg", "../telao_campos/09_m2.jpg", "../telao_campos/09_m3.jpg", "imagens/18-asa-5sem_rotulos.jpg", "imagens/18-cloaca7_rotulos.jpg", "imagens/18-p06.jpg", "imagens/18-p06_rotulos.jpg", "imagens/18-p34_rotulos.jpg", "imagens/18-p35_rotulos.jpg", "imagens/18-p46.jpg", "imagens/18-pancreas-30-35_rotulos.jpg", "imagens/25-p05_rotulos.jpg", "imagens/25-p08_gd.jpg", "imagens/25-p26_rotulos.jpg", "imagens/25-p36_rotulos.jpg", "imagens/25-p37_gd.jpg", "imagens/25-p38.jpg", "imagens/25-p38_rotulos.jpg", "imagens/25-p41_gd.jpg", "imagens/25-p48.jpg", "imagens/25-p48_rotulos.jpg", "imagens/25-p54_rotulos.jpg", "imagens/25-p66_rotulos.jpg", "imagens/HG13-03_estructuras.jpg", "imagens/HG18-00_estructuras.jpg", "imagens/HG21-08_estructuras.jpg", "imagens/HG21-13_estructuras.jpg", "imagens/HG21-14_estructuras.jpg", "imagens/HG21-20_estructuras.jpg", "imagens/HG26-06_estructuras.jpg", "imagens/HG33-07_estructuras.jpg", "imagens/banco/hisq_413062fa31.jpg", "imagens/capas_celulas/colon_capas.jpg", "imagens/capas_celulas/colon_celulas.jpg", "imagens/capas_celulas/duodeno_capas.jpg", "imagens/capas_celulas/duodeno_celulas.jpg", "imagens/capas_celulas/esofago_capas.jpg", "imagens/capas_celulas/esofago_celulas.jpg", "imagens/capas_celulas/estomago_capas.jpg", "imagens/capas_celulas/estomago_celulas.jpg", "imagens/cc_bootcamp/BC01.jpg", "imagens/cc_bootcamp/BC02.jpg", "imagens/cc_bootcamp/BC10.jpg", "imagens/cc_bootcamp/BC19.jpg", "imagens/cc_bootcamp/BC32.jpg", "imagens/cc_bootcamp/BC48.jpg", "imagens/cc_bootcamp/BC49.jpg", "imagens/cobradas/18-asa-5sem.png", "imagens/cobradas/18-asa-5sem_letras.png", "imagens/cobradas/18-cloaca-dividida.png", "imagens/cobradas/18-cloaca-dividida_letras.png", "imagens/cobradas/18-p06.png", "imagens/cobradas/18-p06_letras.png", "imagens/cobradas/18-p34.png", "imagens/cobradas/18-p34_letras.png", "imagens/cobradas/18-p35.png", "imagens/cobradas/18-p35_letras.png", "imagens/cobradas/18-pancreas-30-35.png", "imagens/cobradas/18-pancreas-30-35_letras.png", "imagens/cobradas/25-p05.png", "imagens/cobradas/25-p26.png", "imagens/cobradas/25-p36.png", "imagens/cobradas/25-p38.png", "imagens/cobradas/25-p48.png", "imagens/cobradas/25-p54.png", "imagens/cobradas/25-p66.png", "imagens/cobradas/bc-colon-capas.png", "imagens/cobradas/bc-colon-celulas.png", "imagens/cobradas/bc-delgado-capas.png", "imagens/cobradas/bc-delgado-celulas.png", "imagens/cobradas/bc-esofago-capas.png", "imagens/cobradas/bc-estomago-capas.png", "imagens/cobradas/bc-estomago-celulas.png", "imagens/cobradas/e09-cara.jpg", "imagens/cobradas/e09-placoda.jpg", "imagens/cobradas/e09-pleural.jpg", "imagens/cobradas/e09-prominencias.jpg", "imagens/cobradas/e11-cara4.jpg", "imagens/cobradas/e11-cara45.jpg", "imagens/cobradas/e11-lengua.jpg", "imagens/cobradas/e11-sagital.jpg", "imagens/cobradas/e14-adrenal-dif.jpg", "imagens/cobradas/e14-adrenal-histo.jpg", "imagens/cobradas/e14-adrenal-histo_pano.jpg", "imagens/cobradas/e14-adrenal-zonas.jpg", "imagens/cobradas/e14-bolsas.jpg", "imagens/cobradas/e14-descenso.jpg", "imagens/cobradas/e14-hipofisis.jpg", "imagens/cobradas/e14-islote1.jpg", "imagens/cobradas/e14-islote2.jpg", "imagens/cobradas/e14-lengua.jpg", "imagens/cobradas/e14-pancreas-brotes.jpg", "imagens/cobradas/e14-pancreas-conductos.jpg", "imagens/cobradas/e14-paratiroides-histo.jpg", "imagens/cobradas/e14-paratiroides-histo_pano.jpg", "imagens/cobradas/e14-suprarrenal.jpg", "imagens/cobradas/e14-tirogloso.jpg", "imagens/cobradas/e14-tiroides-histo.jpg", "imagens/cobradas/e14-tiroides-histo_pano.jpg", "imagens/cobradas/embrio_divert_respiratorio.jpg", "imagens/cobradas/g09-p06a-full.png", "imagens/cobradas/g09-p06b-full.png", "imagens/cobradas/g09-p07-full.png", "imagens/cobradas/g16-p03a-uro.png", "imagens/cobradas/g16-p03b-full.png", "imagens/cobradas/g16-p04-full.png", "imagens/cobradas/g16-p05-full.png", "imagens/cobradas/g16-p06-full.png", "imagens/cobradas/g17-p01-full.png", "imagens/cobradas/g17-p02a-full.png", "imagens/cobradas/g17-p02b-full.png", "imagens/cobradas/g17-p03a-full.png", "imagens/cobradas/g17-p03b-full.png", "imagens/cobradas/g17-p07-full.png", "imagens/cobradas/g17-p08-full.png", "imagens/cobradas/g17-p09-full.png", "imagens/cobradas/g17-p10-full.png", "imagens/cobradas/g17-p11a-full.png", "imagens/cobradas/g17-p12-full.png", "imagens/cobradas/g17-p13-full.png", "imagens/cobradas/h15-p38.png", "imagens/cobradas/h16-p42.png", "imagens/cobradas/h17-higado1.png", "imagens/cobradas/h17-higado2.png", "imagens/cobradas/h17-higado3.png", "imagens/cobradas/h17-higado4.png", "imagens/cobradas/h17-higado5.png", "imagens/cobradas/h17-higado6.png", "imagens/cobradas/h17-p21.png", "imagens/cobradas/h17-vesicula1.png", "imagens/cobradas/h19-rinon1.png", "imagens/cobradas/h19-rinon2.png", "imagens/cobradas/h19-rinon3.png", "imagens/cobradas/h19-rinon4.png", "imagens/cobradas/h19-rinon5.png", "imagens/cobradas/h19-rinon6.png", "imagens/cobradas/h19-rinon7.png", "imagens/cobradas/h20-hipofisis1.png", "imagens/cobradas/h20-hipofisis2.png", "imagens/cobradas/h20-p23.png", "imagens/cobradas/h20-p33.png", "imagens/cobradas/h20-pineal1.png", "imagens/cobradas/h21-ovario1.png", "imagens/cobradas/h21-ovario1b.png", "imagens/cobradas/h21-ovario1c.png", "imagens/cobradas/h21-ovario2.png", "imagens/cobradas/h21-ovario3.png", "imagens/cobradas/h21-p105.png", "imagens/cobradas/h21-p33.png", "imagens/cobradas/h21-p52.png", "imagens/cobradas/h21-p82.png", "imagens/cobradas/h22-cuello1.png", "imagens/cobradas/h22-cuello2.png", "imagens/cobradas/h22-mama1.png", "imagens/cobradas/h22-mama2.png", "imagens/cobradas/h22-utero.png", "imagens/cobradas/h24-deferente.png", "imagens/cobradas/h24-epididimo.png", "imagens/cobradas/h24-epididimo2.png", "imagens/cobradas/h24-p12.png", "imagens/cobradas/h24-prostata.png", "imagens/cobradas/h24-prostata2.png", "imagens/cobradas/h24-testiculo.png", "imagens/cobradas/h24-tubulo.png", "imagens/cobradas/hisq_456ca84ae8.webp", "imagens/cobradas/hye_induccion_higado.png", "imagens/cobradas/l06-18-full.png", "imagens/cobradas/l14-06-full.png", "imagens/cobradas/l14-07-full.png", "imagens/cobradas/l15-05-full.png", "imagens/cobradas/l15-09-full.png", "imagens/cobradas/l15-10-full.png", "imagens/cobradas/l15-14-full.png", "imagens/cobradas/l15-15-full.png", "imagens/cobradas/l15-17-full.png", "imagens/cobradas/l15-36-full.png", "imagens/cobradas/l16-01-full.png", "imagens/cobradas/l16-03a-full.png", "imagens/cobradas/l16-10-full.png", "imagens/cobradas/l16-12-full.png", "imagens/cobradas/l16-13-full.png", "imagens/cobradas/l16-17b-full.png", "imagens/cobradas/l16-19-full.png", "imagens/cobradas/l16-20a-full.png", "imagens/cobradas/l16-23-full.png", "imagens/cobradas/l16-24b-full.png", "imagens/cobradas/l16-27-full.png", "imagens/cobradas/l16-29-full.png", "imagens/cobradas/l16-30-full.png", "imagens/cobradas/l17-04-full.png", "imagens/cobradas/l17-10-full.png", "imagens/cobradas/l17-11-full.png", "imagens/cobradas/l17-19-full.png", "imagens/cobradas/l17-31-full.png", "imagens/cobradas/l18-26-full.png", "imagens/cobradas/mesenterios.jpg", "imagens/cobradas/piel-p59.png", "imagens/cobradas/pleg-intestinos.jpg", "imagens/cobradas/r20-bronquiolo.png", "imagens/cobradas/r20-epitelio.png", "imagens/cobradas/r20-olfatoria.png", "imagens/cobradas/r20-traquea.png", "imagens/cobradas/simulacro_29_11_plegamiento_todas.jpg", "imagens/cobradas/t17-p51.png", "imagens/cobradas/t17-p52.png", "imagens/comision26/E_intestino_primitivo_v6.png", "imagens/comision26/H_corpofundica_letras_v3.png", "imagens/comision36/E_langman165_letras_v2.png", "imagens/comision36/H_ovario_MHS259_v2.jpg", "imagens/comision37/E_gd167b_cor_letras_v4.png", "imagens/comision37/telao_hipofisis_v7.jpg", "imagens/delgado/bd-duodeno-q41.jpg", "imagens/delgado/bd-ileon-q21.jpg", "imagens/delgado/bd-yeyuno-q23.jpg", "imagens/g11-p01.jpg", "imagens/g16-p03a_rotulos.jpg", "imagens/galeria/h17-vesicula1_pano.png", "imagens/galeria/h19-rinon1_pano.png", "imagens/galeria/h20-hipofisis1_pano.png", "imagens/galeria/h21-ovario1_pano.png", "imagens/galeria/h21-ovario2_pano.png", "imagens/galeria/h22-cuello1_pano.png", "imagens/galeria/h22-mama1_pano.png", "imagens/galeria/h22-utero_pano.png", "imagens/galeria/h24-epididimo_pano.png", "imagens/galeria/h24-prostata_pano.png", "imagens/galeria/h24-tubulo_pano.png", "imagens/guia_uro/g16-p03b-full.png", "imagens/guia_uro/g16-p04-full.png", "imagens/guia_uro/g16-p05-full.png", "imagens/guia_uro/g16-p06-full.png", "imagens/guia_uro/g17-p01-full.png", "imagens/guia_uro/g17-p02a-full.png", "imagens/guia_uro/g17-p02b-full.png", "imagens/guia_uro/g17-p03a-full.png", "imagens/guia_uro/g17-p03b-full.png", "imagens/guia_uro/g17-p07-full.png", "imagens/guia_uro/g17-p08-full.png", "imagens/guia_uro/g17-p09-full.png", "imagens/guia_uro/g17-p10-full.png", "imagens/guia_uro/g17-p11a-full.png", "imagens/guia_uro/g17-p12-full.png", "imagens/guia_uro/g17-p13-full.png", "imagens/guia_uro/l16-19-full.png", "imagens/h15-p38_rotulos.jpg", "imagens/h16-p42_rotulos.jpg", "imagens/h17-higado1_rotulos.png", "imagens/h17-higado2_rotulos.png", "imagens/h17-higado3_rotulos.png", "imagens/h17-higado4_rotulos.png", "imagens/h17-higado5_rotulos.png", "imagens/h17-higado6_rotulos.png", "imagens/h17-p21_rotulos.jpg", "imagens/h17-vesicula1_rotulos.png", "imagens/h19-rinon1_rotulos.png", "imagens/h19-rinon2_rotulos.png", "imagens/h19-rinon3_rotulos.png", "imagens/h19-rinon4_rotulos.png", "imagens/h19-rinon5_rotulos.png", "imagens/h19-rinon6_rotulos.png", "imagens/h19-rinon7_rotulos.png", "imagens/h20-hipofisis1_rotulos.png", "imagens/h20-hipofisis2_rotulos.png", "imagens/h20-p23_rotulos.jpg", "imagens/h20-p33_rotulos.jpg", "imagens/h20-pineal1_rotulos.png", "imagens/h21-ovario1_rotulos.png", "imagens/h21-ovario1b_rotulos.png", "imagens/h21-ovario1c_rotulos.jpg", "imagens/h21-ovario2_rotulos.png", "imagens/h21-ovario3_rotulos.png", "imagens/h21-p105_rotulos.jpg", "imagens/h21-p33_rotulos.jpg", "imagens/h21-p52_rotulos.jpg", "imagens/h21-p82_rotulos.jpg", "imagens/h22-cuello1_rotulos.png", "imagens/h22-cuello2_rotulos.png", "imagens/h22-mama1_rotulos.png", "imagens/h22-mama2_rotulos.png", "imagens/h22-utero_rotulos.png", "imagens/h24-deferente_rotulos.png", "imagens/h24-epididimo2_rotulos.png", "imagens/h24-epididimo_rotulos.png", "imagens/h24-p12_rotulos.jpg", "imagens/h24-prostata2_rotulos.png", "imagens/h24-prostata_rotulos.png", "imagens/h24-testiculo_rotulos.png", "imagens/h24-tubulo_rotulos.png", "imagens/langman/g09-p06a-full.png", "imagens/langman/g09-p06b-full.png", "imagens/langman/g09-p07-full.png", "imagens/langman/l06-18-full.png", "imagens/langman/l14-06-full.png", "imagens/langman/l14-07-full.png", "imagens/langman/l15-05-full.png", "imagens/langman/l15-09-full.png", "imagens/langman/l15-10-full.png", "imagens/langman/l15-14-full.png", "imagens/langman/l15-15-full.png", "imagens/langman/l15-17-full.png", "imagens/langman/l15-36-full.png", "imagens/langman/l16-01-full.png", "imagens/langman/l16-03a-full.png", "imagens/langman/l16-10-full.png", "imagens/langman/l16-12-full.png", "imagens/langman/l16-13-full.png", "imagens/langman/l16-17b-full.png", "imagens/langman/l16-20a-full.png", "imagens/langman/l16-23-full.png", "imagens/langman/l16-24b-full.png", "imagens/langman/l16-27-full.png", "imagens/langman/l16-29-full.png", "imagens/langman/l16-30-full.png", "imagens/langman/l17-04-full.png", "imagens/langman/l17-10-full.png", "imagens/langman/l17-11-full.png", "imagens/langman/l17-19-full.png", "imagens/langman/l17-31-full.png", "imagens/langman/l18-26-full.png", "imagens/macro/m01a.jpg", "imagens/macro/m01b.jpg", "imagens/macro/m02.jpg", "imagens/macro/m03.jpg", "imagens/macro/m04.jpg", "imagens/macro/m05.jpg", "imagens/macro/m06.jpg", "imagens/macro/m07.jpg", "imagens/macro/m08.jpg", "imagens/macro/m09.jpg", "imagens/macro/m10.jpg", "imagens/macro/m11.jpg", "imagens/macro/m12.jpg", "imagens/macro/m13.jpg", "imagens/macro/m14.jpg", "imagens/macro/m15.jpg", "imagens/macro/m16.jpg", "imagens/macro/m17.jpg", "imagens/macro/m18.jpg", "imagens/macro/m19.jpg", "imagens/macro/m20.jpg", "imagens/macro/m21.jpg", "imagens/macro/m22.jpg", "imagens/macro/m23.jpg", "imagens/macro/m24.jpg", "imagens/macro/m25.jpg", "imagens/macro/m26.jpg", "imagens/macro/m27.jpg", "imagens/macro/m28.jpg", "imagens/macro/m29.jpg", "imagens/macro/m30.jpg", "imagens/macro/m31.jpg", "imagens/macro/m32a.jpg", "imagens/macro/m32b.jpg", "imagens/macro/m33.jpg", "imagens/macro/m34.jpg", "imagens/macro_ref/14_respiratorio_p24.jpg", "imagens/macro_ref/14_respiratorio_p41.jpg", "imagens/macro_ref/15_digestivo1_p20.jpg", "imagens/macro_ref/15_digestivo1_p32.jpg", "imagens/macro_ref/16_digestivo2_p42.jpg", "imagens/macro_ref/16_digestivo2_p61.jpg", "imagens/macro_ref/17_anexas_p15.jpg", "imagens/macro_ref/17_anexas_p32.jpg", "imagens/macro_ref/17_anexas_p41.jpg", "imagens/macro_ref/17_anexas_p52.jpg", "imagens/macro_ref/17_anexas_p64.jpg", "imagens/macro_ref/19_urinario_p25.jpg", "imagens/macro_ref/19_urinario_p87.jpg", "imagens/macro_ref/20_endocrino_p20.jpg", "imagens/macro_ref/20_endocrino_p33.jpg", "imagens/macro_ref/20_endocrino_p36.jpg", "imagens/macro_ref/20_endocrino_p49.jpg", "imagens/macro_ref/21_ovario_p33.jpg", "imagens/macro_ref/21_ovario_p92.jpg", "imagens/macro_ref/22_femenino2_p32.jpg", "imagens/macro_ref/23_utero_p24.jpg", "imagens/macro_ref/23_utero_p43.jpg", "imagens/macro_ref/24_masculino_p12.jpg", "imagens/macro_ref/24_masculino_p36.jpg", "imagens/macro_ref/24_masculino_p42.jpg", "imagens/macro_ref/26_tegumento_p16.jpg", "imagens/macro_ref/26_tegumento_p37.jpg", "imagens/macro_ref/26_tegumento_p59.jpg", "imagens/organo_pdf/OP01a.jpg", "imagens/organo_pdf/OP01b.jpg", "imagens/organo_pdf/OP02a.jpg", "imagens/organo_pdf/OP02b.jpg", "imagens/organo_pdf/OP03a.jpg", "imagens/organo_pdf/OP03b.jpg", "imagens/organo_pdf/OP04a.jpg", "imagens/organo_pdf/OP04b.jpg", "imagens/organo_pdf/OP05a.jpg", "imagens/organo_pdf/OP05b.jpg", "imagens/organo_pdf/OP06a.jpg", "imagens/organo_pdf/OP06b.jpg", "imagens/organo_pdf/OP07a.jpg", "imagens/organo_pdf/OP07b.jpg", "imagens/organo_pdf/OP08a.jpg", "imagens/organo_pdf/OP08b.jpg", "imagens/organo_pdf/OP09a.jpg", "imagens/organo_pdf/OP09b.jpg", "imagens/organo_pdf/OP11a.jpg", "imagens/organo_pdf/OP11b.jpg", "imagens/organo_pdf/OP12a.jpg", "imagens/organo_pdf/OP12b.jpg", "imagens/organo_pdf/OP13a.jpg", "imagens/organo_pdf/OP13b.jpg", "imagens/organo_pdf/OP14a.jpg", "imagens/organo_pdf/OP14b.jpg", "imagens/organo_pdf/OP15a.jpg", "imagens/organo_pdf/OP15b.jpg", "imagens/organo_pdf/OP16a.jpg", "imagens/organo_pdf/OP16b.jpg", "imagens/organo_pdf/OP17a.jpg", "imagens/organo_pdf/OP17b.jpg", "imagens/organo_pdf/OP18a.jpg", "imagens/organo_pdf/OP18b.jpg", "imagens/organo_pdf/OP19a.jpg", "imagens/organo_pdf/OP19b.jpg", "imagens/organo_pdf/OP20a.jpg", "imagens/organo_pdf/OP20b.jpg", "imagens/organo_pdf/OP21a.jpg", "imagens/organo_pdf/OP21b.jpg", "imagens/organo_pdf/OP22a.jpg", "imagens/organo_pdf/OP22b.jpg", "imagens/organo_pdf/OP23a.jpg", "imagens/organo_pdf/OP23b.jpg", "imagens/organo_pdf/OP24a.jpg", "imagens/organo_pdf/OP24b.jpg", "imagens/organo_pdf/OP25a.jpg", "imagens/organo_pdf/OP25b.jpg", "imagens/organo_pdf/OP26a.jpg", "imagens/organo_pdf/OP26b.jpg", "imagens/organo_pdf/OP27a.jpg", "imagens/organo_pdf/OP27b.jpg", "imagens/organo_pdf/OP28a.jpg", "imagens/organo_pdf/OP28b.jpg", "imagens/organo_pdf/OP29a.jpg", "imagens/organo_pdf/OP29b.jpg", "imagens/organo_pdf/OP30a.jpg", "imagens/organo_pdf/OP30b.jpg", "imagens/organo_pdf/OP31a.jpg", "imagens/organo_pdf/OP31b.jpg", "imagens/organo_pdf/OP32a.jpg", "imagens/organo_pdf/OP32b.jpg", "imagens/organo_pdf/OP33a.jpg", "imagens/organo_pdf/OP33b.jpg", "imagens/organo_pdf/OP34a.jpg", "imagens/organo_pdf/OP34b.jpg", "imagens/organo_pdf/OP35a.jpg", "imagens/organo_pdf/OP35b.jpg", "imagens/organo_pdf/OP36a.jpg", "imagens/organo_pdf/OP36b.jpg", "imagens/piel-p59_rotulos.jpg", "imagens/r20-bronquiolo_rotulos.jpg", "imagens/r20-epitelio_rotulos.jpg", "imagens/r20-olfatoria_rotulos.jpg", "imagens/r20-traquea_rotulos.jpg", "imagens/respiratorio2/rs-bronquio.jpg", "imagens/respiratorio2/rs-respir.jpg", "imagens/respiratorio2/rs-terminal.jpg", "imagens/respiratorio2/rs-traquea-capas.jpg", "imagens/respiratorio2/rs-traquea-celulas.jpg", "imagens/t17-p51_rotulos.jpg", "imagens/t17-p52_rotulos.jpg", "imagens/telao_r20/t1_cartilago.jpg", "imagens/telao_r20/t2_glandulas.jpg", "imagens/telao_r20/t3_musculo.jpg", "imagens/telao_r20/t4_glandulas.jpg", "imagens/telao_r20/t5_epitelio.jpg", "imagens/telao_r20/t6_membrana.jpg", "imagens/telao_r20/t7_lamina.jpg", "imagens/telao_r20/t8_submucosa.jpg", "imagens/testimonios/franmed_post_histo.png", "imagens/testimonios/franmed_s01.png", "imagens/testimonios/franmed_s08.png", "imagens/testimonios/franmed_s09.png", "imagens/testimonios/franmed_s14.png", "imagens/testimonios/franmed_s19.png", "imagens/testimonios/relato_cuero_cabelludo_original.png"];
-b.onclick=async()=>{b.disabled=true;try{const c=await caches.open("imgcobradas-6810db2a3b");let k=0;
+b.onclick=async()=>{b.disabled=true;try{const c=await caches.open("imgcobradas-57612b9a54");let k=0;
 for(const u of L){await c.add(new Request(u,{cache:"reload"}));k++;m.textContent="Guardando… "+Math.round(k/L.length*100)+"%";}
 m.textContent="Listo: guardado en este celular ("+L.length+" archivos). Abrí este link aunque no tengas internet.";}
 catch(e){m.textContent="No se pudo guardar todo ("+e+"). Probá de nuevo con internet.";}b.disabled=false;};})();
@@ -551,6 +551,16 @@ function pinta(el,f,numerar){el.innerHTML=`<img src="${f.img}" alt="${f.nome}">`
    new MutationObserver(sy).observe(d,{attributes:true,attributeFilter:["class"],childList:true,characterData:true,subtree:true})});
   return r.rol==="t"?d:null}).filter(Boolean);}
 const alvos=f=>f.rot.filter(r=>r.rol==="t");
+/* 01/12, Vini: «suspender certos occlusion … porque tem certas que nao vao cair na prova»: un rótulo (caja) por vez; clave estable = id de la figura + nombre del rótulo (no el índice de LISTA) */
+const SUSP=(()=>{const K="suspendidas_v1",clave=(id,n)=>id+"\u0001"+n;let S=new Set(),V=[];
+ try{const d=JSON.parse(localStorage.getItem(K)||"[]");if(Array.isArray(d))d.forEach(x=>{if(Array.isArray(x)&&typeof x[0]==="string"&&typeof x[1]==="string"&&!S.has(clave(x[0],x[1]))){S.add(clave(x[0],x[1]));V.push([x[0],x[1]])}})}catch(e){}
+ const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(V))}catch(e){}};
+ const tem=(f,n)=>!!f&&S.has(clave(f.id,n));
+ function pon(f,n,v){if(!f)return;const k=clave(f.id,n);if(v&&!S.has(k)){S.add(k);V.push([f.id,n])}else if(!v&&S.has(k)){S.delete(k);V=V.filter(x=>clave(x[0],x[1])!==k)}gravar()}
+ function limpar(){S=new Set();V=[];gravar()}
+ const lista=()=>V.map(([id,n])=>{const li=LISTA.findIndex(g=>g.id===id);return li<0?null:{li,f:LISTA[li],t:n}}).filter(x=>x&&alvos(x.f).some(r=>r.t===x.t));
+ return {tem,pon,limpar,lista,n:()=>lista().length}})();
+const suspC=c=>!!c&&c.k==="fig"&&SUSP.tem(LISTA[c.li],c.t);
 /* 29/11, Vini: «padrão o interrogação com laranja»: en las cartas de letras con posición conocida, la letra preguntada queda tapada por la caja naranja «?» */
 const letC=(f,i)=>!!(f.letras[i]&&f.letras[i].c);
 function marcaL(el,f,i){el.innerHTML=`<img src="${f.img}" alt="${f.nome}">`;if(!letC(f,i))return null;const c=f.letras[i].c,d=document.createElement("div");d.className="box sel";
@@ -559,14 +569,25 @@ const pregL=(f,i)=>letC(f,i)?(f.pl||"¿Qué señala ").replace(/la letra $/,"")+
 let BL1=null,BLX=null;
 
 /* ---------- Paso 1 ---------- */
-let B1=[],st=[],sel=-1,aberto=false,ord1=[];
-function ini1(){aberto=false;sel=-1;{const pn=$("pn1"),f=fig&&fig();if(f&&f.pano&&ehLet()){pn.src=f.pano;pn.hidden=false}else{pn.hidden=true;pn.removeAttribute("src")}}{const t=document.getElementById("todasL");if(t)t.remove()}{const b=document.getElementById("todasB");if(b){b.classList.remove("on");b.firstChild.textContent="Ver todas las respuestas "}}
+let B1=[],st=[],sel=-1,aberto=false,ord1=[],S1=[];
+function ini1(){aberto=false;sel=-1;S1=[];{const pn=$("pn1"),f=fig&&fig();if(f&&f.pano&&ehLet()){pn.src=f.pano;pn.hidden=false}else{pn.hidden=true;pn.removeAttribute("src")}}{const t=document.getElementById("todasL");if(t)t.remove()}{const b=document.getElementById("todasB");if(b){b.classList.remove("on");b.firstChild.textContent="Ver todas las respuestas "}}
  if(ehLet()){$("f1").innerHTML=`<img src="${fig().img}" alt="${fig().nome}">`;B1=[];st=fig().letras.map(()=>0);$("p1").textContent="";}
  else if(ehMac()){$("f1").innerHTML="";B1=[];st=MD().map(()=>0);$("p1").textContent="¿Qué órgano es?";}
  else if(ehHig()){$("f1").innerHTML="";B1=[];st=CAMP(fig()).map(()=>0);$("p1").textContent="¿Qué señala la flecha?";}
- else{B1=pinta($("f1"),fig(),false);st=B1.map(()=>0);B1.forEach((b,i)=>b.onclick=()=>escolher(i));$("p1").textContent="Rótulo naranja";}
+ else{B1=pinta($("f1"),fig(),false);st=B1.map(()=>0);S1=B1.map(()=>false);B1.forEach((b,i)=>b.onclick=()=>escolher(i));$("p1").textContent="Rótulo naranja";
+  alvos(fig()).forEach((r,i)=>{if(SUSP.tem(fig(),r.t)){S1[i]=true;st[i]=2;suspCaja(i)}})}
  proximo();}
-function total1(){return st.length}
+function total1(){return st.length-S1.filter(Boolean).length}
+/* 01/12: rótulos suspendidos (modo 1): no se preguntan, no cuentan en la nota y la caja queda apagada */
+function suspCaja(k){const b=B1[k];if(!b)return;b.classList.remove("sel","open","done");b.classList.add("susp");b.innerHTML="";b.textContent="Suspendida";b.title="Suspendida: no se pregunta";b.onclick=()=>suspMostra(k)}
+function reactCaja(k){const b=B1[k];if(!b)return;b.classList.remove("susp","sel","open","done");b.textContent="";b.removeAttribute("title");b.onclick=()=>escolher(k)}
+function suspBtn(k,txt){const b=document.createElement("button");b.type="button";b.className="susp-b";b.textContent=txt;b.onclick=ev=>{ev.stopPropagation();b.blur();suspAlterna(k)};return b}
+function suspAlterna(k){const f=fig(),r=alvos(f)[k];if(!r)return;const v=!SUSP.tem(f,r.t);SUSP.pon(f,r.t,v);
+ alvos(f).forEach((q,j)=>{if(q.t!==r.t)return;S1[j]=v;if(v){st[j]=2;suspCaja(j)}else{st[j]=0;reactCaja(j)}});if(v)hist=hist.filter(h=>!S1[h.i]);
+ sel=-1;aberto=false;B1.forEach((b,j)=>{if(!S1[j])b.classList.remove("sel","open")});proximo()}
+function suspMostra(k){const r=alvos(fig())[k];if(!r)return;sel=-1;aberto=false;B1.forEach((b,j)=>{if(!S1[j]){b.classList.remove("sel","open");if(!b.classList.contains("done"))b.textContent=""}});
+ const a=$("a1");a.className="ans";a.textContent=r.t+" · suspendida (no se pregunta)";kH($("k1"),r.k,r.t);a.appendChild(suspBtn(k,"Reactivar"));
+ const v=document.createElement("button");v.type="button";v.className="susp-b";v.textContent="Seguir con las otras";v.onclick=ev=>{ev.stopPropagation();v.blur();proximo()};a.appendChild(v)}
 // 01/12, Vini: texto laranja com \n vira lista (bullets)
 // 01/12, Vini: «deixe todos os textos da coluna amarela em bullet point»: \n manda; sem \n, corta em «;» e no fim de frase
 function kItens(k){k=String(k??"").replace(/\[[^\]]*\]/g,m=>m.replace(/;/g,"\u0001"));const p=k.split("\n").flatMap(l=>l.startsWith("Cátedra:")||l.startsWith("Función:")?[l]:l.split(/;\s+|\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡«(\[])/)).map(x=>x.trim().replace(/\.$/,"")).filter(Boolean),it=[];for(const x of p){if(x[0]==="["&&it.length)it[it.length-1]+=" "+x;else it.push(x)}return it.map(x=>(x[0].toUpperCase()+x.slice(1)).replace(/\u0001/g,";"))}
@@ -584,6 +605,7 @@ function escolher(i){if(st[i]>=2)return;sel=i;aberto=false;const a=$("a1");a.cla
  else B1.forEach((b,k)=>{b.classList.toggle("sel",k===i);if(k===i){b.classList.remove("open");b.textContent=""}});}
 function proximo(){const p=st.map((_,i)=>i).filter(i=>st[i]<2);atualiza1();
  if(!st.length){sel=-1;const a=$("a1");a.className="ans wait";a.textContent="Esta imagen solo tiene pregunta escrita: tocá 2.";$("k1").textContent="";$("p1").textContent="";return}
+ if(!p.length&&total1()===0){sel=-1;B1.forEach(b=>b.classList.remove("sel"));const a=$("a1");a.className="ans wait";a.textContent="Todos los rótulos de esta imagen están suspendidos. Tocá una caja para reactivarla.";$("k1").textContent="";return}
  if(!p.length){sel=-1;B1.forEach(b=>b.classList.remove("sel"));const a=$("a1");a.className="ans listo";if(!sigaPar(a,"Listo: "+total1()+" de "+total1()+"."))a.textContent="Listo: "+total1()+" de "+total1()+"."+(ehMac()?"":" Tocá 2 para escribir.");$("k1").textContent="";return}
  const q=p.filter(i=>i!==sel),pool=q.length?q:p;escolher(pool[Math.floor(Math.random()*pool.length)]);}
 function mostrar(){if(sel<0)return;aberto=true;const a=$("a1");a.className="ans";
@@ -592,14 +614,15 @@ function mostrar(){if(sel<0)return;aberto=true;const a=$("a1");a.className="ans"
  else if(ehMac()){const m=D.macro[sel];a.innerHTML=m.o+`<small>${m.forma}: ${m.s}${m.nota?" · "+m.nota:""}</small>`;$("k1").textContent=m.conf?"El par que confunde: "+m.conf:"";
   if(m.ref)$("f1").innerHTML=`<div class="macw"><img src="${m.img}" alt="Pieza"><a href="${m.ref}" target="_blank"><img src="${m.ref}" alt="Slide del teórico con las células"></a></div>`;}
  else if(ehHig()){const h=CAMP(fig())[sel];a.innerHTML=h.est+`<small>${h.cp} → ${h.cb}</small>`;kH($("k1"),h.k,h.est);}
- else{const r=alvos(fig())[sel];abreBox(B1[sel],r.t);a.textContent=r.t;kH($("k1"),r.k,r.t);}}
+ else{const r=alvos(fig())[sel];abreBox(B1[sel],r.t);a.textContent=r.t;kH($("k1"),r.k,r.t);
+  {const k=sel,l=B1[k].querySelector(".lbl");if(l){const m=suspBtn(k,"Suspender");m.classList.add("mini");l.appendChild(m)}a.appendChild(suspBtn(k,"Suspender este rótulo"))}}}
 function marcar(ok){if(sel<0)return;if(!aberto){mostrar();return}
  hist.push({i:sel,v:st[sel]});
  if(B1[sel]){B1[sel].classList.remove("open");B1[sel].textContent=""}
  st[sel]=ok?st[sel]+1:0;if(st[sel]>=2&&B1[sel]){B1[sel].classList.add("done");B1[sel].classList.remove("sel")}proximo();}
 let hist=[];
 function desfazer(){const h=hist.pop();if(!h)return;st[h.i]=h.v;if(B1[h.i]){B1[h.i].classList.remove("done")}atualiza1();escolher(h.i);}
-function atualiza1(){const n=st.filter(s=>s>=2).length,u=st.filter(s=>s===1).length;$("b1").style.width=(n/Math.max(total1(),1)*100)+"%";$("c1").textContent=n+"/"+total1()+(u?" · "+u+" con 1 acierto":"");}
+function atualiza1(){const n=st.filter((s,i)=>s>=2&&!S1[i]).length,u=st.filter((s,i)=>s===1&&!S1[i]).length;$("b1").style.width=(n/Math.max(total1(),1)*100)+"%";$("c1").textContent=n+"/"+total1()+(u?" · "+u+" con 1 acierto":"");}
 
 /* ---------- Paso 2 ---------- */
 let num=[],campos2=[],corrigido=false,B2=[],fila2=[],hcur=-1,hfeitos=0;
@@ -1069,7 +1092,7 @@ addEventListener("keydown",e=>{if((e.key==="v"||e.key==="V")&&!e.metaKey&&!e.ctr
    if(e){e.textContent=vista==="sin"?(s==="all"?"✓":s==="some"?"−":"□"):(s==="all"?"Elegida":s==="some"?"Parcial":"Sin elegir");e.setAttribute("aria-label",s==="all"?"Elegida":s==="some"?"Parcial":"Sin elegir")}
   });
   lista.querySelectorAll("[data-mx-tp]").forEach(b=>{const cs=MXT.filter(c=>c.tp===Number(b.dataset.mxTp));b.textContent=cs.length&&cs.every(c=>MX.sel.has(c.id))?"Quitar":"Todo el TP"});
-  const cs=MXT.filter(c=>MX.sel.has(c.id)&&!(c.k==="pdf"&&pdfFuera().has(c.m.id))),n=new Set(cs.map(c=>c.li)).size,b=$("mxGo");
+  const cs=MXT.filter(c=>MX.sel.has(c.id)&&!suspC(c)&&!(c.k==="pdf"&&pdfFuera().has(c.m.id))),n=new Set(cs.map(c=>c.li)).size,b=$("mxGo");
   if(b){b.textContent=n?`Empezar · ${n} ${n===1?"imagen":"imágenes"}`:"Elegí al menos una imagen";b.disabled=!n}
  }
  // A seleção não depende da busca e não recria os cards.
@@ -1409,7 +1432,7 @@ const ZR=(()=>{
  const SK="cobradas_mx_sesion_v1",MK="cobradas_mx_modo_v1";
  let timer=null,pendente=null,registro=null,ultimaOrdem=[];
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const elegivel=c=>!(c.k==="pdf"&&pdfFuera().has(c.m.id));
+ const elegivel=c=>!(c.k==="pdf"&&pdfFuera().has(c.m.id))&&!suspC(c);
  const unidade=c=>c.k==="mac"||c.k==="pdf"?PG.chave(c):String(c.li);
  const embaralhar=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  function ler(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
@@ -1453,7 +1476,7 @@ const ZR=(()=>{
  mxEmpezar=function(){const vis=typeof window.mxVisiveis==="function"?window.mxVisiveis():null;iniciar(MXT.filter(c=>MX.sel.has(c.id)&&elegivel(c)&&(!vis||c.k==="pdf"||vis.has(c.li))))};
  window.mxMisErradas=function(){iniciar(MXT.filter(c=>elegivel(c)&&["mala","floja"].includes(PG.estado(PG.chave(c)))))};
  window.mxDescartar=function(){apagar();limparTela();MX.c=[];MX.z=null;MX.hist=[];MX.fim=false;mxLista()};
- window.mxRepasar=function(){if(!MX.fim)return;const cs=MX.z?MX.z.ims.filter(g=>g.some(i=>MX.err[i]>0)).flat().map(i=>MX.c[i]):MX.c.filter((c,i)=>MX.err[i]>0);iniciar(cs)};
+ window.mxRepasar=function(){if(!MX.fim)return;const cs=MX.z?MX.z.ims.filter(g=>g.some(i=>MX.err[i]>0)).flat().map(i=>MX.c[i]):MX.c.filter((c,i)=>MX.err[i]>0);iniciar(cs.filter(elegivel))};
  window.mxRepetir=function(){iniciar(MX.c.filter(elegivel))};
  function extras(){const sel=$("mxSel");if(!sel)return;
   ["mxn1","mxn2"].forEach(id=>{const b=$(id);if(b){b.disabled=true;const seg=b.closest?.(".seg");if(seg)seg.hidden=true}});
@@ -1494,7 +1517,7 @@ const ZR=(()=>{
   const z=MX.z,g=z.ims[z.k];
   if(g&&g.every(i=>MX.st[i]>=1)){
    const limpa=g.every(i=>!MX.err[i]);
-   if(limpa&&!z.contadas[z.k]){const c=MX.c[g[0]],todos=MXT.filter(x=>unidade(x)===unidade(c)&&elegivel(x));
+   if(limpa&&!z.contadas[z.k]){const c=MX.c[g[0]],todos=MXT.filter(x=>unidade(x)===unidade(c)&&elegivel(x));  /* elegivel ya deja afuera las suspendidas */
     if(c.k!=="mac"&&c.k!=="pdf"&&todos.length===g.length){ZR.suma(LISTA[c.li].id,"mx");z.contadas[z.k]=LISTA[c.li].id}}
    z.k++;mxProg();salvar();
    if(z.k===z.ims.length&&!registro){const bad=z.ims.filter(g=>g.some(i=>MX.err[i]>0)).length;
@@ -2800,7 +2823,7 @@ body.enMx #mxq #mxResumo .btns{max-width:480px}
    b.textContent=cs.length&&cs.every(c=>MX.sel.has(c.id))?"Quitar":"Todo el TP";
   });
   const vis=typeof window.mxVisiveis==="function"?window.mxVisiveis():visLis;
-  const selCards=MXT.filter(c=>MX.sel.has(c.id)&&c.k!=="pdf"&&vis.has(c.li));
+  const selCards=MXT.filter(c=>MX.sel.has(c.id)&&!suspC(c)&&c.k!=="pdf"&&vis.has(c.li));
   const selLis=new Set(selCards.map(c=>c.li));
   const n=selLis.size;
   const ocultas=0;
@@ -4315,7 +4338,7 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
   });
 
   const selLis=new Set();
-  MXT.forEach(c=>{if(c&&c.k!=="pdf"&&MX.sel.has(c.id))selLis.add(c.li)});
+  MXT.forEach(c=>{if(c&&c.k!=="pdf"&&!suspC(c)&&MX.sel.has(c.id))selLis.add(c.li)});
   let n=0;
   selLis.forEach(li=>{if(visLis.has(li))n++});
   const ocultas=0;
@@ -4489,6 +4512,39 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
   s.classList.toggle("src-oculta",em4&&!ab4)}catch(e){}};
  ["modo","ini4","esc4","mostrar4","marcar4","prox4","rota"].forEach(n=>{const f=window[n];if(typeof f!=="function")return;window[n]=function(){const r=f.apply(this,arguments);upd();return r}});
  addEventListener("hashchange",()=>setTimeout(upd,0));setTimeout(upd,0);
+})();
+</script>
+<style>
+/* 01/12: rótulos suspendidos */
+.box.susp:not(.open):not(.est):not(.done){background:repeating-linear-gradient(45deg,rgba(120,130,150,.30) 0 6px,rgba(120,130,150,.12) 6px 12px);border:2px dotted #8a93a6;color:var(--tx);opacity:.8;box-shadow:none;animation:none;font:600 9px/1.1 system-ui;overflow:hidden;text-align:center;padding:1px}
+.susp-b{margin:.45em .5em 0 0;padding:.35em .7em;border:1px solid var(--bd,#8a93a6);border-radius:8px;background:transparent;color:inherit;font:600 .8em system-ui;cursor:pointer}
+.susp-b.mini{display:block;margin:3px 0 0;padding:1px 5px;font-size:10px;border-radius:5px;background:var(--card)}
+#mxSusp{margin:12px 0}
+#mxSusp[hidden]{display:none}
+#mxSusp summary{cursor:pointer;font-weight:700}
+#mxSusp ul{list-style:none;margin:.6em 0 0;padding:0}
+#mxSusp li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:.45em 0;border-top:1px solid rgba(138,147,166,.35)}
+#mxSusp li span{min-width:0;overflow-wrap:anywhere}
+#mxSusp li button,#mxSusp .todo{flex:none;padding:.4em .8em;min-height:36px;border:1px solid #8a93a6;border-radius:8px;background:transparent;color:inherit;font:600 .85em system-ui;cursor:pointer}
+</style>
+<script>
+/* 01/12, Vini: lista «Suspendidas» en Mezclar (reactivar uno o todos); el modo 1 y la rodada leen SUSP */
+(function(){
+ const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function caja(){let e=document.getElementById("mxSusp");if(e)return e;const l=document.getElementById("mxList");if(!l||!l.parentNode)return null;
+  e=document.createElement("details");e.id="mxSusp";e.className="card";e.hidden=true;l.parentNode.insertBefore(e,l);return e}
+ window.mxSuspPinta=function(){const e=caja();if(!e)return;const it=SUSP.lista();
+  if(!it.length){e.hidden=true;e.innerHTML="";return}
+  const abierto=e.hasAttribute("open");
+  e.hidden=false;e.innerHTML=`<summary>Suspendidas · ${it.length}</summary><button type="button" class="todo" onclick="mxReactivarTodo()">Reactivar todo</button><ul>`+
+   it.map((x,i)=>`<li><span>${x.f.tp?"TP "+x.f.tp+" · ":""}<b>${E(x.f.nome.replace(" (guía)",""))}</b> · ${E(x.t)}</span><button type="button" onclick="mxReactivar(${x.li},${i})" aria-label="Reactivar ${E(x.t)}">Reactivar</button></li>`).join("")+`</ul>`;
+  if(abierto)e.setAttribute("open","")};
+ function refrescar(){const l=window.mxLista;if(typeof l==="function"&&document.body.classList.contains("verMx"))l();else window.mxSuspPinta()}
+ window.mxReactivar=function(li,i){const x=SUSP.lista()[i];if(!x||x.li!==li)return;SUSP.pon(x.f,x.t,false);refrescar()};
+ window.mxReactivarTodo=function(){SUSP.limpar();refrescar()};
+ const _l=window.mxLista;
+ if(typeof _l==="function")window.mxLista=function(){const r=_l.apply(this,arguments);window.mxSuspPinta();return r};
+ window.mxSuspPinta();
 })();
 </script>
 <style>

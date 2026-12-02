@@ -1500,7 +1500,7 @@ const ZR=(()=>{
   if(g&&g.every(i=>MX.st[i]>=1)){
    const limpa=g.every(i=>!MX.err[i]);
    if(limpa&&!z.contadas[z.k]){const c=MX.c[g[0]],todos=MXT.filter(x=>unidade(x)===unidade(c)&&elegivel(x));  /* elegivel ya deja afuera las suspendidas */
-    if(c.k!=="mac"&&c.k!=="pdf"&&todos.length===g.length){ZR.suma(LISTA[c.li].id,"mx");z.contadas[z.k]=LISTA[c.li].id}}
+    if(c.k!=="mac"&&c.k!=="pdf"&&todos.length===g.filter(i=>elegivel(MX.c[i])).length){ZR.suma(LISTA[c.li].id,"mx");z.contadas[z.k]=LISTA[c.li].id}}
    z.k++;mxProg();salvar();
    if(z.k===z.ims.length&&!registro){const bad=z.ims.filter(g=>g.some(i=>MX.err[i]>0)).length;
     registro=PG.ses({t:Date.now(),n:z.ims.length,sinError:z.ims.length-bad,conError:bad,seg:Math.max(0,Math.floor((Date.now()-MX.inicio)/1000)),modo:"mezcla"})}
@@ -4527,6 +4527,29 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
  const _l=window.mxLista;
  if(typeof _l==="function")window.mxLista=function(){const r=_l.apply(this,arguments);window.mxSuspPinta();return r};
  window.mxSuspPinta();
+})();
+</script>
+
+<script>
+/* 02/12/2026, Vini: «mas eu ja apaertei e nao apareceu» — o «Suspender» também na rodada da Mezcla (#mx=go). */
+(function(){
+ if(typeof mxMostrar!=="function"||typeof SUSP==="undefined")return;
+ const base=mxMostrar;
+ function botao(){
+  if(!MX||MX.cur<0||!Array.isArray(MX.c))return;
+  const c=MX.c[MX.cur];if(!c||c.k!=="fig"||!MX.ab||MX.fim)return;
+  const f=LISTA[c.li],a=document.getElementById("mxa");if(!f||!a||a.querySelector(".susp-b"))return;
+  const b=document.createElement("button");b.type="button";b.className="susp-b";b.textContent="Suspender este rótulo";
+  b.onclick=ev=>{ev.stopPropagation();b.blur();
+   SUSP.pon(f,c.t,true);
+   MX.c.forEach((x,j)=>{if(x&&x.k==="fig"&&x.li===c.li&&x.t===c.t)MX.st[j]=Math.max(MX.st[j]||0,MX.need||1)});
+   MX.ab=false;
+   mxProx();
+   if(typeof mxLista==="function"&&!/mx=go/.test(location.hash))mxLista();
+  };
+  a.appendChild(b);
+ }
+ mxMostrar=function(){const r=base.apply(this,arguments);try{botao()}catch(e){}return r};
 })();
 </script>
 <style>

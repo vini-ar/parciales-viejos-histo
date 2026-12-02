@@ -1432,7 +1432,7 @@ const ZR=(()=>{
  const opt=mxOpt;
  mxOpt=function(o,v){if(o==="ord"){if(!["z","a","i"].includes(v))return;v=v==="i"?"i":"a";try{localStorage.setItem(MK,v)}catch(e){}}
   if(o==="need")return;return opt.call(this,o,v)};
- mxEmpezar=function(){iniciar(MXT.filter(c=>MX.sel.has(c.id)&&elegivel(c)))};
+ mxEmpezar=function(){const vis=typeof window.mxVisiveis==="function"?window.mxVisiveis():null;iniciar(MXT.filter(c=>MX.sel.has(c.id)&&elegivel(c)&&(!vis||c.k==="pdf"||vis.has(c.li))))};
  window.mxMisErradas=function(){iniciar(MXT.filter(c=>elegivel(c)&&["mala","floja"].includes(PG.estado(PG.chave(c)))))};
  window.mxDescartar=function(){apagar();limparTela();MX.c=[];MX.z=null;MX.hist=[];MX.fim=false;mxLista()};
  window.mxRepasar=function(){if(!MX.fim)return;const cs=MX.z?MX.z.ims.filter(g=>g.some(i=>MX.err[i]>0)).flat().map(i=>MX.c[i]):MX.c.filter((c,i)=>MX.err[i]>0);iniciar(cs)};
@@ -2781,10 +2781,11 @@ body.enMx #mxq #mxResumo .btns{max-width:480px}
    const cs=MXT.filter(c=>c.tp===tp&&tpLis.has(c.li));
    b.textContent=cs.length&&cs.every(c=>MX.sel.has(c.id))?"Quitar":"Todo el TP";
   });
-  const selCards=MXT.filter(c=>MX.sel.has(c.id));
+  const vis=typeof window.mxVisiveis==="function"?window.mxVisiveis():visLis;
+  const selCards=MXT.filter(c=>MX.sel.has(c.id)&&c.k!=="pdf"&&vis.has(c.li));
   const selLis=new Set(selCards.map(c=>c.li));
   const n=selLis.size;
-  const ocultas=[...selLis].filter(li=>!visLis.has(li)).length;
+  const ocultas=0;
   const go=$("mxGo");
   if(go){
    if(!n){
@@ -4193,6 +4194,8 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
  }
 
  let visOrgs=[];
+ // 01/12, Vini: «nao faz mais sentido aparecer o quanto de imagen vou fazer»: o filtro (Todo/Histo/Embrio + busca) decide a rodada.
+ window.mxVisiveis=function(){const s=new Set();montarGrupos().secoes.forEach(([tp,orgs])=>orgs.forEach(g=>g.lis.forEach(li=>s.add(li))));return s};
 
  function montarGrupos(){
   const ativo=eixoAtivo();
@@ -4295,9 +4298,9 @@ const ORGANO_MX={"h20-pineal1":"Glándula pineal","h19-rinon1":"Riñón","h19-ri
 
   const selLis=new Set();
   MXT.forEach(c=>{if(c&&c.k!=="pdf"&&MX.sel.has(c.id))selLis.add(c.li)});
-  const n=selLis.size;
-  let ocultas=0;
-  selLis.forEach(li=>{if(!visLis.has(li))ocultas++});
+  let n=0;
+  selLis.forEach(li=>{if(visLis.has(li))n++});
+  const ocultas=0;
   const go=getEl("mxGo");
   if(go){
    if(!n){
